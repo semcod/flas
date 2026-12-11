@@ -829,7 +829,7 @@ wheels = [
 ]
 
 [[package]]
-name = "fla"
+name = "fla-iot"
 version = "0.1.1"
 source = { editable = "." }
 dependencies = [
