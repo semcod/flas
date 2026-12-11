@@ -1,3 +1,3 @@
 """fla - one flasher for IoT boards."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

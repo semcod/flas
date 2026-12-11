@@ -829,8 +829,8 @@ wheels = [
 ]
 
 [[package]]
-name = "fla-iot"
-version = "0.1.1"
+name = "flas"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "pyserial" },

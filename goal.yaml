@@ -13,7 +13,7 @@
 
 version: '1.0'
 project:
-  name: fla-iot
+  name: flas
   type:
   - python
   description: 'One flasher for IoT boards: ESP32/ESP8266, RP2040/RP2350, STM32, AVR,
@@ -240,7 +240,7 @@ strategies:
   python:
     test: pytest tests/ -v
     build: python -m build
-    publish: twine upload --skip-existing dist/fla_iot-{version}*
+    publish: twine upload --skip-existing dist/flas-{version}*
     publish_enabled: true
     dependencies:
       file: requirements.txt
