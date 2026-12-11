@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fla"
+version = "0.1.0"
+description = "One flasher for IoT boards: ESP32/ESP8266, RP2040/RP2350, STM32, AVR, SAMD, nRF52, Teensy, SWD probes, UF2, MicroPython WebREPL and ArduinoOTA"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Semcod"}]
+keywords = ["flash", "firmware", "iot", "esp32", "esptool", "uf2", "rp2040", "stm32", "dfu", "avrdude", "webrepl", "micropython", "ota"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = ["pyserial>=3.5"]
+
+[project.optional-dependencies]
+esp = ["esptool>=4.7"]
+swd = ["pyocd>=0.36"]
+micropython = ["mpremote>=1.22"]
+all = ["esptool>=4.7", "pyocd>=0.36", "mpremote>=1.22"]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/semcod/fla"
+Issues = "https://github.com/semcod/fla/issues"
+
+[project.scripts]
+fla = "fla.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 130
