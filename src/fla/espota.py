@@ -66,22 +66,22 @@ def upload(host: str, data: bytes, *, port: int = 3232, password: str = "", file
         with conn:
             conn.settimeout(timeout)
             sent = 0
+            replies = b""   # byte-count acks (digits), then OK; TCP may merge them, so keep one buffer
             while sent < size:
                 chunk = data[sent:sent + 1024]
                 conn.sendall(chunk)
                 sent += len(chunk)
-                conn.recv(16)            # the device acknowledges every chunk with its byte count
+                replies += conn.recv(32)
                 if progress:
                     progress(sent, size)
             conn.settimeout(max(timeout, 60.0))
-            tail = b""
-            while b"O" not in tail:
+            while b"O" not in replies:
+                if b"E" in replies:
+                    raise OtaError(f"device reported an error: {replies[-32:]!r}")
                 more = conn.recv(32)
                 if not more:
                     raise OtaError("connection closed before the device confirmed the image")
-                tail += more
-                if b"E" in tail and b"O" not in tail:
-                    raise OtaError(f"device reported an error: {tail!r}")
+                replies += more
     finally:
         udp.close()
         server.close()

@@ -4,18 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fla"
-version = "0.1.0"
+version = "0.1.1"
 description = "One flasher for IoT boards: ESP32/ESP8266, RP2040/RP2350, STM32, AVR, SAMD, nRF52, Teensy, SWD probes, UF2, MicroPython WebREPL and ArduinoOTA"
 readme = "README.md"
 requires-python = ">=3.11"
-license = {text = "Apache-2.0"}
-authors = [{name = "Semcod"}]
+license = "Apache-2.0"
+authors = [{name = "Semcod"}, {name = "Tom Sapletta",email = "tom@sapletta.com"}]
 keywords = ["flash", "firmware", "iot", "esp32", "esptool", "uf2", "rp2040", "stm32", "dfu", "avrdude", "webrepl", "micropython", "ota"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Topic :: Software Development :: Embedded Systems",
@@ -27,7 +26,10 @@ esp = ["esptool>=4.7"]
 swd = ["pyocd>=0.36"]
 micropython = ["mpremote>=1.22"]
 all = ["esptool>=4.7", "pyocd>=0.36", "mpremote>=1.22"]
-dev = ["pytest>=8.0", "ruff>=0.4"]
+dev = ["pytest>=8.0", "ruff>=0.4",
+    "goal>=2.1.0; python_version >= '3.12'",
+    "costs>=0.1.53; python_version >= '3.9'",
+]
 
 [project.urls]
 Homepage = "https://github.com/semcod/fla"
@@ -45,3 +47,16 @@ pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 130
+
+[tool.costs]
+# AI Cost tracking configuration
+badge = true
+update_readme = true
+readme_path = "README.md"
+default_model = "openrouter/qwen/qwen3-coder-next"
+analysis_mode = "byok"
+full_history = true
+max_commits = 500
+
+# Cost thresholds for badge colors (USD)
+badge_color_thresholds = { low = 1.0, medium = 5.0, high = 10.0, critical = 50.0 }
