@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from fla import detect, uf2
-from fla.families import match_usb
+from flas import detect, uf2
+from flas.families import match_usb
 
 
 def test_uf2_roundtrip_and_layout():

@@ -7,9 +7,9 @@ import threading
 
 import pytest
 
-from fla import espota
-from fla.webrepl import WebRepl, WebReplError
-from fla.ws import GUID
+from flas import espota
+from flas.webrepl import WebRepl, WebReplError
+from flas.ws import GUID
 
 
 class FakeWs:

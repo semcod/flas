@@ -20,7 +20,7 @@ class FlaError(RuntimeError):
 
 @dataclass
 class Plan:
-    """What `fla flash` will do: a command to run, or a native step (copy / network upload)."""
+    """What `flas flash` will do: a command to run, or a native step (copy / network upload)."""
     backend: str
     command: list[str] = field(default_factory=list)
     native: str | None = None            # "uf2-copy" | "webrepl" | "espota" | None
@@ -90,7 +90,7 @@ def plan_uf2_copy(image: Path, drive: str, family: str | None, address: str | No
     if image.suffix.lower() == ".uf2":
         return Plan("uf2", native="uf2-copy", target=drive, image=str(image))
     if not family:
-        raise FlaError("a raw image needs --uf2-family to be wrapped as UF2 (see `fla families --uf2`)")
+        raise FlaError("a raw image needs --uf2-family to be wrapped as UF2 (see `flas families --uf2`)")
     uf2.family_id(family)
     base = _int(address, uf2.DEFAULT_BASE.get(family, 0))
     return Plan("uf2", native="uf2-copy", target=drive, image=str(image), uf2_family=family, uf2_base=base,

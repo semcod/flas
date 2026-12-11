@@ -32,11 +32,11 @@ dev = ["pytest>=8.0", "ruff>=0.4",
 ]
 
 [project.urls]
-Homepage = "https://github.com/semcod/fla"
-Issues = "https://github.com/semcod/fla/issues"
+Homepage = "https://github.com/semcod/flas"
+Issues = "https://github.com/semcod/flas/issues"
 
 [project.scripts]
-fla = "fla.cli:main"
+flas = "flas.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

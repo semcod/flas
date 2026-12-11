@@ -1,4 +1,4 @@
-"""fla: one flasher for IoT boards (ESP32/ESP8266, RP2040/RP2350, STM32, AVR, SAMD, nRF52, Teensy, GD32V, SWD probes,
+"""flas: one flasher for IoT boards (ESP32/ESP8266, RP2040/RP2350, STM32, AVR, SAMD, nRF52, Teensy, GD32V, SWD probes,
 MicroPython WebREPL and ArduinoOTA over the network)."""
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def cmd_families(args: argparse.Namespace) -> int:
 def _family_for(args: argparse.Namespace, dev: detect.Device | None, image: Path) -> str:
     if args.family:
         if args.family not in FAMILIES:
-            raise FlaError(f"unknown family {args.family}; see `fla families`")
+            raise FlaError(f"unknown family {args.family}; see `flas families`")
         return args.family
     if image.is_dir() or image.name == "flasher_args.json":
         return "esp32"
@@ -167,14 +167,14 @@ def run_plan(plan: Plan, args: argparse.Namespace) -> int:
         return 0
     if plan.native == "espota":
         port = args.ota_port or espota.DEFAULT_PORTS.get(args.family or "esp32", 3232)
-        espota.upload(plan.target, image.read_bytes(), port=port, password=_password(args, "FLA_OTA_PASSWORD", "OTA password: "),
+        espota.upload(plan.target, image.read_bytes(), port=port, password=_password(args, "FLAS_OTA_PASSWORD", "OTA password: "),
                       filename=image.name, filesystem=args.filesystem, progress=_progress)
         print(f"OTA upload to {plan.target}:{port} done; the device reboots")
         return 0
     if plan.native == "webrepl":
         from .webrepl import WebRepl
 
-        with WebRepl(plan.target, _password(args, "FLA_WEBREPL_PASSWORD", "WebREPL password: ")) as repl:
+        with WebRepl(plan.target, _password(args, "FLAS_WEBREPL_PASSWORD", "WebREPL password: ")) as repl:
             repl.put(image.read_bytes(), args.dest or image.name, _progress)
         print(f"sent {image.name} to {plan.target}:{args.dest or image.name}")
         return 0
@@ -206,7 +206,7 @@ def cmd_uf2(args: argparse.Namespace) -> int:
         return 0
     if args.action == "convert":
         if not args.output or not args.family:
-            raise FlaError("usage: fla uf2 convert IN.bin OUT.uf2 --family rp2040 [--base 0x10000000]")
+            raise FlaError("usage: flas uf2 convert IN.bin OUT.uf2 --family rp2040 [--base 0x10000000]")
         base = int(args.base, 0) if args.base else uf2.DEFAULT_BASE.get(args.family, 0)
         Path(args.output).write_bytes(uf2.from_bin(data, base, args.family))
         print(f"{args.output}: {args.family} @ {hex(base)}")
@@ -220,7 +220,7 @@ def cmd_uf2(args: argparse.Namespace) -> int:
 def cmd_webrepl(args: argparse.Namespace) -> int:
     from .webrepl import WebRepl
 
-    with WebRepl(args.host, _password(args, "FLA_WEBREPL_PASSWORD", "WebREPL password: "), port=args.ws_port) as repl:
+    with WebRepl(args.host, _password(args, "FLAS_WEBREPL_PASSWORD", "WebREPL password: "), port=args.ws_port) as repl:
         if args.action == "version":
             print(repl.version())
         elif args.action == "put":
@@ -238,8 +238,8 @@ def cmd_webrepl(args: argparse.Namespace) -> int:
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="fla", description=__doc__)
-    p.add_argument("--version", action="version", version=f"fla {__version__}")
+    p = argparse.ArgumentParser(prog="flas", description=__doc__)
+    p.add_argument("--version", action="version", version=f"flas {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("list", help="detected devices: USB serial, UF2 drives, DFU")
     s.add_argument("--json", action="store_true")
@@ -298,7 +298,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return int(args.func(args) or 0)
     except (FlaError, OSError, ValueError, RuntimeError) as e:
-        print(f"fla: {e}", file=sys.stderr)
+        print(f"flas: {e}", file=sys.stderr)
         return 2
 
 

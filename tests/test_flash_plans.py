@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from fla import backends, cli, detect
+from flas import backends, cli, detect
 
 
 def dev(path="/dev/serial/by-id/x", families=("esp32",), mode="uart", hints=None):
@@ -72,7 +72,7 @@ def test_raw_image_to_uf2_drive(tmp_path, monkeypatch, capsys):
     img = tmp_path / "app.bin"
     img.write_bytes(b"\x01" * 600)
     assert cli.main(["flash", str(img), "--drive", str(drive), "--uf2-family", "rp2040"]) == 0
-    from fla import uf2
+    from flas import uf2
     info = uf2.inspect((drive / "app.uf2").read_bytes())
     assert info.families == ["rp2040"] and info.start == 0x10000000 and info.blocks == 3
 
