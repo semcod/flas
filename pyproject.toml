@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flas"
-version = "0.1.2"
+version = "0.1.3"
 description = "One flasher for IoT boards: ESP32/ESP8266, RP2040/RP2350, STM32, AVR, SAMD, nRF52, Teensy, SWD probes, UF2, MicroPython WebREPL and ArduinoOTA"
 readme = "README.md"
 requires-python = ">=3.11"
